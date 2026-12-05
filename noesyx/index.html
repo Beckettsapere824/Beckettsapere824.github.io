@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Noesyx Lab — 智能体时代的生产性知识系统与人机协作边界。">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://beckettsapere824.github.io/noesyx/">
+  <title>Noesyx Lab · Rick</title>
+  <link rel="stylesheet" href="../assets/site.css?v=12">
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="/">Rick</a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/noesyx/" aria-current="page">Noesyx</a>
+      <a href="/work/">Work</a>
+      <a href="/connect/">Connect</a>
+      <a href="/console/">Console</a>
+    </nav>
+  </header>
+  <main class="page">
+    <p class="kicker">Noesyx Lab</p>
+    <h1>Noesyx Lab</h1>
+    <p class="lead">使知识在智能体时代仍然可生产、可托付、可代谢。</p>
+    <p class="body">创始人项目。当前公开实验装置与早期记忆管道是逼出核心问题的最小仪器，不是预先选定的终点。</p>
+
+    <section>
+      <h2>核心逻辑</h2>
+      <div class="prose">
+        <p>我们不把“人类在回路中”当作既定前提。核心工作是检验一个元假设：若智能体已经能够通过普通文件完成生产、检查与交接，人类是否仍具有不可替代的优势？如果能被完全替代，最优系统设计是什么；如果不能，真正可测量的瓶颈在哪里。</p>
+        <p>为回答这个问题，必须研究协作的三个尺度：人与人、人与智能体、智能体与智能体。问题超出单一工程领域，因此需要在计算机系统与社会学、政治学、经济学、哲学、数学、物理的交叉处工作——理解群体如何生成知识、如何扭曲信息，以及在参与者并非理想科学家时，协议如何保持稳定。</p>
+        <p>只有在这一层探索之后，才落地具体方案。我们不预先假定实现形态。无论对元假设的回答是“是”还是“否”，后续系统都可能涉及智能体训练环境、认知基础设施、教育与社会体系创新，乃至连接数字智能与物理世界的硬件。</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>研究方向</h2>
+      <div class="prose">
+        <p>当生成成本持续下降时，如何使知识在智能体参与下仍然可生产、可托付、可代谢。核心问题不是“再做一个记忆应用”，而是检验上述元假设。</p>
+        <p>技术路径是在 harness（工具调用、检查点、文件契约）之上构建生产性知识层：摄入 → 结构化 → 执行 → 验证 → 写回，并以效率门约束“写入必须被使用、吸收或删除”。近程以工程生产场景为可测量退出标准；长期追踪知识库在持续写入下是否仍保持可执行，而非走向熵增。</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>早期探索</h2>
+      <div class="grid-2">
+        <article class="card">
+          <h3>ex-memo-rick / self-use-memo</h3>
+          <p>以 Git 为系统记录的智能体原生外部记忆。人类丢入碎片化笔记，智能体结构化为节点、任务、playbook，并支持检索优先与写回证据。已区分生产性记忆与摘要型知识库；实验室内完成部分退出门槛（离线增量、multi-hop 子集、可重复 grammar 骨架）。</p>
+          <a class="more" href="https://github.com/Beckettsapere824/self-use-memo/tree/main/grok-work" target="_blank" rel="noopener noreferrer">grok-work 材料 →</a>
+        </article>
+        <article class="card">
+          <h3>公开实验装置</h3>
+          <p>Agent-GUI（Harness Panel）与 agent-harness：文件原生的审批与检视，以及可移植的契约。图是地图，文件是记录。任何后续智能体可读续。明确非 Agent OS、非工作流画布。</p>
+          <a class="more" href="/work/agent-gui/">Agent-GUI 笔记 →</a>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>其他相关工作</h2>
+      <ul class="list">
+        <li><span>COMP3314</span> 从零实现并实验 Ng-Jordan-Weiss 谱聚类（NIPS 2001），含矩阵性质测试与敏感性、消融。</li>
+        <li><span>P-NP</span> 在公开攻击框架下进行 Lean 辅助的引理尝试，不声称已解决。</li>
+        <li><span>SYNTH-UNSTRUCT-v1</span> 为独立智能体生成带跨文档上下文的碎片化笔记，用于记忆管道卫生与协同基准。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>课题与当前缺口</h2>
+      <div class="prose">
+        <p>课题以 Noesyx Lab 为载体。近期目标是把已有工程差距做成可对照、可复现的证据：比较“结构化知识库 + playbook + 验证循环”与“无结构或仅通用智能体”在质量与效率上的差异；并同步观察人类审批步骤是否仍改变结果。中期扩展至多智能体身份与文件级交接的稳定性，以及知识库防熵的可操作协议。</p>
+        <p>当前最大约束是智能体可用 token 严重不足。课题依赖大量循环：材料摄入与结构化、playbook 执行、有/无知识库对照、多会话恢复与交接、失败案例复盘与写回。没有足够 token，已有的文件契约、审批门和记忆管道无法在规模上被跑通，也无法积累可报告的对照数据。</p>
+      </div>
+    </section>
+
+    <section>
+      <p class="body"><a href="/connect/">联系</a> · <a href="/work/">公开工作</a></p>
+    </section>
+  </main>
+  <footer class="foot">
+    <a href="/">Home</a>
+    · <a href="/work/">Work</a>
+    · <a href="/connect/">Connect</a>
+  </footer>
+</body>
+</html>

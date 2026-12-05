@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent-GUI · Rick Beckett</title>
+  <link rel="stylesheet" href="../../assets/site.css?v=11">
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="/">Rick</a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/work/" aria-current="page">Work</a>
+      <a href="/connect/">Connect</a>
+      <a href="/console/">Console</a>
+    </nav>
+  </header>
+  <main class="page">
+    <p class="kicker">Public · MIT</p>
+    <h1>Agent-GUI</h1>
+    <p class="lead">A local desktop for watching and approving general agents. The harness files in the repository are the system of record.</p>
+    <p class="body">This is a control panel, not an operating system. You attach a local agent, you see the steps, you approve the ones that can change a file or run a command, and the record lands in ordinary Markdown and JSON that Git can track. Any other agent that can read those files can pick up the work. The GUI does not lock the work inside itself.</p>
+    <ul class="actions">
+      <li><a class="btn" href="https://github.com/Beckettsapere824/Agent-GUI" target="_blank" rel="noopener noreferrer">Repository</a></li>
+      <li><a class="btn btn-ghost" href="https://github.com/Beckettsapere824/Agent-GUI/blob/main/README.md" target="_blank" rel="noopener noreferrer">Full README</a></li>
+    </ul>
+
+    <section class="prose">
+      <h2>What it is</h2>
+      <ul>
+        <li>A local desktop (windows, taskbar, command palette) with Graph, Harness, and Runtime surfaces.</li>
+        <li>A shared approval gate and an inspect pane for tool calls, file edits, and two-agent handoffs.</li>
+        <li>A file-native record. Inspectable steps, approvals, and handoffs round-trip into <code>session-handoff.md</code>, <code>runs.md</code>, and Tasks bound to <code>feature_list.json</code> and <code>progress.md</code>.</li>
+        <li>Local by default. Demo, file-tail, stdio, the scripted tool loop, and handoff work with no API key and no network call.</li>
+        <li>An optional Grok adapter over the public xAI Responses API, used only when you attach a key and a model id.</li>
+      </ul>
+
+      <h3>What it is not</h3>
+      <ul>
+        <li>Not an “Agent OS.” That label is already used by many unrelated products.</li>
+        <li>Not a chat window with a decorative graph, and not a Flowise or Langflow-style workflow canvas.</li>
+        <li>Not a hosted bot, and not a client of Grok Bot or a Grok Build cloud workspace.</li>
+        <li>Not an official xAI or Grok product. The Grok path is an optional adapter.</li>
+        <li>Not an MCP host. MCP is not wired.</li>
+        <li>Not a signed, auto-updating commercial installer. CI builds unsigned bundles. There is no crash telemetry.</li>
+        <li>Not the ETH AgentGUI project. Similar wording is a coincidence.</li>
+      </ul>
+
+      <h3>Problems this panel is for</h3>
+      <ol>
+        <li>A chat transcript is a weak system of record. When the dialog ends, the work survives only if it was written to files.</li>
+        <li>Tool calls, ownership, and handoffs are hard to see when they live in a log.</li>
+        <li>People already run agents in a terminal or an editor. They should not have to abandon that habit to get a visual approval and inspect trail.</li>
+      </ol>
+
+      <h3>What runs today</h3>
+      <table>
+        <tr><th>Surface</th><th>Behavior</th></tr>
+        <tr><td>Executable tools</td><td><code>read_file</code>, <code>write_file</code>, and <code>bash</code> run. A reads or writes edge limits the path. Bash goes through the allowlist, checked again in the Tauri process.</td></tr>
+        <tr><td>One approval gate</td><td>Scripted loop, stdio tool_call lines, handoff, and Grok tool calls share one dialog. Reject stops the action.</td></tr>
+        <tr><td>Inspect</td><td>Click a session event or a graph node. The pane shows input, output, target node, and session id. Each field can be copied.</td></tr>
+        <tr><td>Two-agent handoff</td><td>Approve stamps ownership (handed to / owns · from). Reject or Stop does not move ownership.</td></tr>
+        <tr><td>Harness files</td><td>Tasks read and write feature_list.json and progress.md. Step history and the handoff card land in session-handoff.md. A handoff also prepends runs.md.</td></tr>
+        <tr><td>Desktop host</td><td>Packaged calls to api.x.ai go through Rust. File watch uses notify and falls back to polling. Project writes are atomic. A panic hook kills stdio child processes.</td></tr>
+      </table>
+
+      <h3>Stack</h3>
+      <p>Tauri 2, React 18, TypeScript, Vite, @xyflow/react, Zustand, Tailwind. Rust stable for the desktop crate. The desktop app is not published to npm. The public distribution is the MIT GitHub repository.</p>
+
+      <h3>Quick start</h3>
+      <pre><code>git clone https://github.com/Beckettsapere824/Agent-GUI.git
+cd Agent-GUI
+npm install
+npm test
+npm run dev</code></pre>
+      <p>Open http://localhost:1420. No API key is required for the demo, the scripted loop, inspect, or handoff.</p>
+      <table>
+        <tr><th>Key</th><th>Window</th></tr>
+        <tr><td>1</td><td>Agent Graph</td></tr>
+        <tr><td>2</td><td>Harness</td></tr>
+        <tr><td>3</td><td>Runtime</td></tr>
+        <tr><td>Ctrl/⌘ K</td><td>Command palette</td></tr>
+        <tr><td>?</td><td>Keyboard help</td></tr>
+      </table>
+
+      <h3>Planned</h3>
+      <ul>
+        <li><strong>Phase A.</strong> Finish the visual surface of what already runs, and make attach easier for agents people already use from a terminal.</li>
+        <li><strong>Phase B.</strong> Typeless-default mode, and MCP tools as graph citizens under the same approval, inspect, and harness path.</li>
+        <li><strong>Phase C.</strong> Signed and notarized installers, auto-update, optional opt-in crash telemetry, and ownership visualization beyond two agents.</li>
+      </ul>
+
+      <p>The near-term product path is a harness-aware monitor and approval panel for agents you already run, not a more complete operating system. Claude Code and Codex already ship first-party desktops. A third-party panel has to add what those do not: the file contract, the shared approval and inspect trail, and attach for general local agents.</p>
+
+      <p class="body">Full source of these notes: <a href="https://github.com/Beckettsapere824/Agent-GUI/blob/main/README.md" target="_blank" rel="noopener noreferrer">README.md</a>. Checkpoints: <a href="/work/">timeline</a>.</p>
+    </section>
+  </main>
+  <footer class="foot"><a href="/work/">Work</a> · <a href="/">Home</a></footer>
+</body>
+</html>

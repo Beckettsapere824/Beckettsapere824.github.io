@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>agent-harness · Rick Beckett</title>
+  <link rel="stylesheet" href="../../assets/site.css?v=11">
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="/">Rick</a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/work/" aria-current="page">Work</a>
+      <a href="/connect/">Connect</a>
+      <a href="/console/">Console</a>
+    </nav>
+  </header>
+  <main class="page">
+    <p class="kicker">Public · MIT</p>
+    <h1>agent-harness</h1>
+    <p class="lead">Repo-native harness so Grok — and any other coding agent that can read a git repository — can resume work from files alone.</p>
+    <p class="body">The harness lives in the repository. A new dialog does not need the previous chat. It reads the files, runs ./init.sh, and continues the one feature those files name. This is a workflow you copy into a repo. It is not an official xAI product, and it does not ship a plugin inside Grok.</p>
+    <ul class="actions">
+      <li><a class="btn" href="https://github.com/Beckettsapere824/agent-harness" target="_blank" rel="noopener noreferrer">Repository</a></li>
+      <li><a class="btn btn-ghost" href="https://github.com/Beckettsapere824/agent-harness/blob/main/README.md" target="_blank" rel="noopener noreferrer">Full README</a></li>
+    </ul>
+
+    <section class="prose">
+      <h2>The problem</h2>
+      <p>Chat is not the system of record. When the dialog ends, the context goes with it. The next session has the repository and nothing else. If the contract, the evidence, and the next command are not in files, the agent cannot continue honestly.</p>
+
+      <h3>What the files are</h3>
+      <table>
+        <tr><th>Piece</th><th>Where</th></tr>
+        <tr><td>Contract</td><td>AGENT.md — startup, one feature at a time, evidence before done</td></tr>
+        <tr><td>State</td><td>MEMORY.md, feature_list.json, progress.md, session-handoff.md, runs.md</td></tr>
+        <tr><td>Skills</td><td>skills/ — process skills; the body loads only when that skill is selected</td></tr>
+        <tr><td>Gates</td><td>docs/HARNESS_PUSH_GATE.md, tools/assert_no_stub.sh</td></tr>
+        <tr><td>Lessons</td><td>docs/HARNESS_LESSONS.md</td></tr>
+        <tr><td>Bars</td><td>docs/EXIT_CRITERIA.md</td></tr>
+      </table>
+
+      <h3>Grok, as it works today</h3>
+      <p>The path this repo was written for is Grok Bot on grok.com with the GitHub connector: connect the repository, tell Grok to read AGENT.md and follow the startup workflow, and let it push state back. The next dialog reads those files.</p>
+      <p>An optional public API smoke script lives under examples/grok/. It does not run without a key. CI does not need a key. The harness never calls the API on its own.</p>
+
+      <h3>Agent-GUI</h3>
+      <p>Agent-GUI is the desktop shell. Its AGENT.md copies this pattern and names this repository as the read-only upstream. Agent-GUI is a product built on the harness. This repo is the harness.</p>
+
+      <h3>Verify</h3>
+      <pre><code>./init.sh
+./audit-harness.sh
+./tools/assert_no_stub.sh
+python3 -m eval.run_suite --suite structural --no-write</code></pre>
+      <p>The continuity suite is optional. Files under eval/scores/ are historical records, not a leaderboard.</p>
+
+      <p class="body">Full source: <a href="https://github.com/Beckettsapere824/agent-harness/blob/main/README.md" target="_blank" rel="noopener noreferrer">README.md</a>.</p>
+    </section>
+  </main>
+  <footer class="foot"><a href="/work/">Work</a> · <a href="/">Home</a></footer>
+</body>
+</html>

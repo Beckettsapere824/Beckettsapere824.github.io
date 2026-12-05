@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work · Rick Beckett</title>
+  <link rel="stylesheet" href="../assets/site.css?v=11">
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="/">Rick</a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/work/" aria-current="page">Work</a>
+      <a href="/connect/">Connect</a>
+      <a href="/console/">Console</a>
+    </nav>
+  </header>
+  <main class="page">
+    <p class="kicker">Open source</p>
+    <h1>Work</h1>
+    <p class="lead">Public repositories and the timelines behind the two highest-completion open-source projects. Degree and role are on the home page.</p>
+
+    <section>
+      <h2>Agent-GUI checkpoints</h2>
+      <p class="body">Completed history from the tree. Forward work is Phase A–C in the repository ROADMAP.</p>
+      <ol class="tl">
+        <li>
+          <div class="when">CP0–CP21</div>
+          <strong>Shell through links and live edges</strong>
+          <p>Desktop windows, taskbar, command palette. Graph, harness, and runtime surfaces. Live edges between agents, tools, and files.</p>
+        </li>
+        <li>
+          <div class="when">CP22</div>
+          <strong>Persist the link table</strong>
+          <p>ProjectSnapshot.links is saved and loaded with the project. Profile-pair export and import carry links.</p>
+        </li>
+        <li>
+          <div class="when">Grok</div>
+          <strong>Optional Responses transport</strong>
+          <p>Named graph agent. POST /v1/responses with store:false and stream:true. Key via paste, environment, or ~/.agent-os/xai_api_key. Not an official xAI product.</p>
+        </li>
+        <li>
+          <div class="when">K1–K3</div>
+          <strong>Tools, approval, harness files</strong>
+          <p>read_file, write_file, and bash execute. One approval dialog. Tasks bound to feature_list.json and progress.md.</p>
+        </li>
+        <li>
+          <div class="when">K4</div>
+          <strong>Inspect, handoff, restore</strong>
+          <p>Inspect pane for input, output, target node, and session id. Two-agent handoff stamps ownership only on approve. session-handoff.md and runs.md round-trip. Stdio stdin write-back.</p>
+        </li>
+        <li>
+          <div class="when">CP23</div>
+          <strong>Tauri hardening</strong>
+          <p>Native file watch with poll fallback. Packaged xAI calls through Rust. Shell allowlist re-checked in the process. Atomic writes. Panic hook kills stdio children.</p>
+        </li>
+      </ol>
+      <p class="body"><a href="/work/agent-gui/">Full notes from the README →</a></p>
+    </section>
+
+    <section>
+      <h2>agent-harness</h2>
+      <ol class="tl">
+        <li>
+          <div class="when">Contract</div>
+          <strong>AGENT.md, feature_list.json, progress.md, session-handoff.md, runs.md</strong>
+          <p>Startup, one feature at a time, evidence before done. Skills load only when selected. Push gate and assert_no_stub.</p>
+        </li>
+        <li>
+          <div class="when">Measurement</div>
+          <strong>eval/ structural and continuity suites</strong>
+          <p>CI runs init, audit, no-stub, and the structural suite with no API key. Continuity bar is partial; strict dialog isolation is not claimed.</p>
+        </li>
+        <li>
+          <div class="when">Adopter</div>
+          <strong>Agent-GUI as the public desktop shell</strong>
+          <p>The desktop vendors the pattern at the repo root. Upstream agent-harness stays the read-only contract.</p>
+        </li>
+      </ol>
+      <p class="body"><a href="/work/agent-harness/">Notes →</a></p>
+    </section>
+
+    <section>
+      <h2>All public repositories</h2>
+      <ul class="list">
+        <li><span>Agent-GUI</span> <a href="https://github.com/Beckettsapere824/Agent-GUI" target="_blank" rel="noopener noreferrer">Local approval panel</a></li>
+        <li><span>agent-harness</span> <a href="https://github.com/Beckettsapere824/agent-harness" target="_blank" rel="noopener noreferrer">Repo-native harness</a></li>
+        <li><span>P-NP</span> <a href="https://github.com/Beckettsapere824/P-NP" target="_blank" rel="noopener noreferrer">Orches work-repo for pequalnp.com</a></li>
+        <li><span>COMP3314-Group-Project</span> <a href="https://github.com/Beckettsapere824/COMP3314-Group-Project" target="_blank" rel="noopener noreferrer">NJW spectral clustering</a></li>
+        <li><span>cocrea-skills</span> Chinese creative skills library</li>
+        <li><span>human-lang</span> <a href="https://github.com/Beckettsapere824/human-lang" target="_blank" rel="noopener noreferrer">repo</a></li>
+        <li><span>c-machine-learning</span> <a href="https://github.com/Beckettsapere824/c-machine-learning" target="_blank" rel="noopener noreferrer">repo</a></li>
+        <li><span>Probability</span> <a href="https://github.com/Beckettsapere824/Probability" target="_blank" rel="noopener noreferrer">repo</a></li>
+        <li><span>OpenLearn</span> <a href="https://github.com/Beckettsapere824/OpenLearn" target="_blank" rel="noopener noreferrer">repo</a></li>
+        <li><span>study-helper</span> <a href="https://github.com/Beckettsapere824/study-helper" target="_blank" rel="noopener noreferrer">repo</a></li>
+        <li><span>Jev-ic</span> Rapid first-pass investment screening</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="foot"><a href="/">Home</a> · <a href="/connect/">Connect</a></footer>
+</body>
+</html>
